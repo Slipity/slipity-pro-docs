@@ -1,0 +1,43 @@
+---
+title: "ATEM switcher"
+description: "Let slides cut cameras, start recording and streaming, and run macros on a Blackmagic ATEM switcher."
+---
+
+Slipity Pro can control a **Blackmagic ATEM** switcher on the same network: a slide can cut to the pulpit camera as the sermon starts, or start the switcher's recording with the welcome. Nothing from Blackmagic needs to be installed on the computer running Slipity.
+
+## Connecting
+
+1. Find the switcher's IP address. It's in ATEM Setup under **Network**, or on the switcher's own menu.
+2. In **Settings › Integrations › ATEM Switcher**, type the address and click **Connect**.
+
+The status light turns green and shows the switcher's model once it answers. While it's connected you also see what is on program, and whether the switcher is recording or streaming. Slipity reconnects by itself if the switcher is restarted or the network drops, and remembers it the next time Slipity opens.
+
+The first time, macOS may ask to let Slipity find devices on your local network. Allow it, or Slipity can't reach the switcher.
+
+## On slides
+
+Right-click a slide and choose **Add Action › ATEM**:
+
+| Action | What it does |
+|---|---|
+| **Cut** | Swaps preview and program, as the switcher's Cut button does. |
+| **Auto Transition** | Runs the switcher's transition, as its Auto button does. |
+| **Fade to Black** | Fades the program to black, or back from it. |
+| **Program**, **Preview** | Puts one of the switcher's sources on program or preview, named as they are in ATEM Setup. |
+| **Start Recording**, **Stop Recording** | Starts or stops recording on switchers that record. |
+| **Start Streaming**, **Stop Streaming** | Goes live or ends the stream on switchers that stream, using the stream set up on the switcher. |
+| **Run Macro**, **Stop Macro** | Runs one of the macros stored on the switcher, or stops the one that is running. |
+
+A macro on the switcher can do anything ATEM Setup can record, such as turning on a key, changing a picture-in-picture, or moving a camera to a preset. Make it once in ATEM Software Control and run it from a slide.
+
+An action keeps the name of its source or macro, so a slide still says what it does while no switcher is connected. While none is connected, nothing is sent. A cut can't happen late when the switcher comes back.
+
+Cut, Auto Transition, Fade to Black, and starting and stopping recording and streaming can also have a key, a MIDI message or an OSC message of their own in **Settings › Shortcuts**, under **ATEM**.
+
+## Hiding the ATEM actions
+
+If you don't use an ATEM, turn off **Show ATEM Actions** in **Settings › Integrations** to leave it out of the Add Action menu. Slides that already have ATEM actions keep them.
+
+<Note>
+Slipity Pro controls the switcher's first mix effect bus, which is the only one most ATEM models have.
+</Note>

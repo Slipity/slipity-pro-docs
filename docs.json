@@ -40,6 +40,7 @@
           "presenting/stage-screens",
           "presenting/audio",
           "presenting/cameras",
+          "presenting/atem-switcher",
           "presenting/live-annotations",
           "presenting/voice-follow",
           "presenting/remote-control"
